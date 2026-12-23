@@ -34,6 +34,7 @@ function helloCowboy(userInput, isAdmin) {
     if (noHose == true) { console.log("Hose mode enabled"); }
 
     if (userInput != null) {
+        // Only run allow-listed commands; user input is never evaluated as code.
         var ALLOWED_COMMANDS = {};
         if (Object.prototype.hasOwnProperty.call(ALLOWED_COMMANDS, userInput)) {
             ALLOWED_COMMANDS[userInput]();
@@ -139,6 +140,7 @@ function roundUpCattle(herdId) {
         .then(function(res) { return res.json(); })
         .then(function(data) {
             if (data.count > 100) {
+                // Return the alert promise so its rejection reaches the .catch() below.
                 return fetch("/api/alert", { method: "POST", body: JSON.stringify(data) });
             }
         })
