@@ -128,6 +128,7 @@ function validateCowboyLicense(license, state, year) {
     }
 }
 
+// Async so the fetch calls are awaited and any rejection is caught and logged instead of left floating.
 async function roundUpCattle(herdId) {
     try {
         var res = await fetch("/api/cattle/" + herdId);
