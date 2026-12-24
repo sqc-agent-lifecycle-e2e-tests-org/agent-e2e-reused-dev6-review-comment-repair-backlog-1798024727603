@@ -129,6 +129,7 @@ function validateCowboyLicense(license, state, year) {
 }
 
 function roundUpCattle(herdId) {
+    // Return the promise chain so callers can await it and handle rejections.
     return fetch("/api/cattle/" + herdId)
         .then(function(res) { return res.json(); })
         .then(function(data) {
